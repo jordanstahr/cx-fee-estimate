@@ -1,0 +1,12 @@
+# Each field: how to find the paragraph (anchor substring) + what kind.
+fields:
+  date:            {anchor: "", index: 0, kind: para}
+  project_name:    {anchor: "\tMosaic Cath", kind: para}   # Re-block project line (must not match "Re:\tMosaic Life Care")
+  ses_number:      {anchor: "SES Project #", kind: para}
+  opening:         {anchor: "This letter represents the proposal", kind: para}
+  description:     {anchor: "The project will consist of commissioning services", kind: para}
+  software_months: {anchor: "months of team access to commissioning", kind: para}
+  integrated_test: {anchor: "Perform Cath Lab integrated system testing", kind: para}
+  systems_list:    {anchor: "Systems (As Specified):", kind: list_after, count_field: systems}
+  fee:             {anchor: "We propose a fixed fee", kind: para}
+  expenses:        {anchor: "Estimated Expenses", kind: para}

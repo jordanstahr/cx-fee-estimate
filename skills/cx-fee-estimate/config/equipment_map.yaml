@@ -1,0 +1,150 @@
+# Equipment Summary row map, generated from SES_Cx_Estimate_v7_jjs_ORIGINAL.xlsx
+# ("Equipment Summary" sheet, col B = label, col I = FPT-testing factor).
+# Every data row 6-134 is enumerated (section header rows, which carry no
+# col-I factor, are excluded). One catch-all row per system section is
+# flagged `catchall: true` for routing unmapped/"other" equipment found in a
+# project's scope to that section's generic line item.
+rows:
+  # --- HVAC (rows 6-40) ---
+  - {row: 6,  key: rtu_packaged_new,        label: "Air Handling Unit (AHU)"}
+  - {row: 7,  key: rtu_existing,            label: "Existing RTU", sampling: 0.5}
+  - {row: 8,  key: dx_split,                label: "DX A/C Split System (condenser & evap)"}
+  - {row: 9,  key: erv,                     label: "Energy Recovery Ventilator (ERV)"}
+  - {row: 10, key: mau,                     label: "Make-up Air Unit (MAU)"}
+  - {row: 11, key: fcu,                     label: "Fan Coil Unit (FCU)"}
+  - {row: 12, key: heat_pump,               label: "Heat Pumps (HP)"}
+  - {row: 13, key: finned_tube_radiator,    label: "Finned Tube Radiator (per section)"}
+  - {row: 14, key: louvers,                 label: "Louvers (actuated / motorized)"}
+  - {row: 15, key: elec_duct_reheat,        label: "Electric Duct Reheat Coil"}
+  - {row: 16, key: humidifier,              label: "Humidifier"}
+  - {row: 17, key: air_terminal_unit,       label: "Air Terminal Unit (ATU)"}
+  - {row: 18, key: elec_duct_reheat_2,      label: "Electric Duct Reheat Coil"}
+  - {row: 19, key: pumps_vfd,               label: "Pumps w/ VFDs"}
+  - {row: 20, key: pumps_no_vfd,            label: "Pumps w/out VFDs"}
+  - {row: 21, key: exhaust_fan,             label: "Exhaust Fan (EF)"}
+  - {row: 22, key: kitchen_hood,            label: "Kitchen Hood (KH)"}
+  - {row: 23, key: cabinet_unit_heater,     label: "Cabinet Unit Heater (CUH)"}
+  - {row: 24, key: unit_heater,             label: "Unit Heater (UH)"}
+  - {row: 25, key: roof_hood,               label: "Roof Hood (RH)"}
+  - {row: 26, key: boiler,                  label: "Boiler (Steam or Hot Water)"}
+  - {row: 27, key: heat_exchanger,          label: "Heat Exchanger (HX)"}
+  - {row: 28, key: chemical_treatment,      label: "Chemical Treatment"}
+  - {row: 29, key: packaged_chiller,        label: "Packaged Chiller"}
+  - {row: 30, key: chiller,                 label: "Chiller (CH)"}
+  - {row: 31, key: cooling_tower,           label: "Cooling Tower (CT)"}
+  - {row: 32, key: heat_trace_system,       label: "Heat Trace System"}
+  - {row: 33, key: refrigerant_leak_detection, label: "Refrigerant Leak Detection (Chillers)"}
+  - {row: 34, key: duct_pressure_test,      label: "Duct Pressure Testing (review report)"}
+  - {row: 35, key: pipework_test,           label: "Pipework testing (review report)"}
+  - {row: 36, key: tab_air_systems,         label: "TAB (review report) Per System"}
+  - {row: 37, key: vibration_testing,       label: "Vibration Testing (50%)(review report)"}
+  - {row: 38, key: room_pressure_med,       label: "Room Pressure Test (Medical)"}
+  - {row: 40, key: ist_control_points,      label: "Integrated System Testing (Control Points)", catchall: true}
+  # --- Plumbing (rows 42-52) ---
+  - {row: 42, key: water_heater,            label: "Water Heater (DWH) -Gas or Elec"}
+  - {row: 43, key: plumbing_fixtures,       label: "Fixtures - shower, toilet, sink (on, off, water temp)"}
+  - {row: 44, key: circ_pump,               label: "Circulation Pumps"}
+  - {row: 45, key: mixing_valve,            label: "Thermostatic Mixing Valves"}
+  - {row: 46, key: hydrostatic_test,        label: "Hydrostatic Testing (review report)"}
+  - {row: 47, key: air_compressor_plumbing, label: "Air Compressor"}
+  - {row: 48, key: water_softener,          label: "Domestic Water Softener (DWS)"}
+  - {row: 49, key: fuel_oil_tank,           label: "Fuel Oil Tank"}
+  - {row: 50, key: remote_fill,             label: "Remote Fill"}
+  - {row: 51, key: grease_interceptor,      label: "Grease Interceptor"}
+  - {row: 52, key: ist_plumbing,            label: "Integrated Systems Testing", catchall: true}
+  # --- Electrical (rows 54-68) ---
+  - {row: 54, key: lighting_control_panels, label: "Lighting Control Panels"}
+  - {row: 55, key: occupancy_sensors,       label: "Occupancy Sensors (ceiling & wall)"}
+  - {row: 56, key: photocells,              label: "Photocells (interior & exterior)"}
+  - {row: 57, key: daylight_harvesting_zones, label: "Daylight Harvesting Zones"}
+  - {row: 58, key: transformers,            label: "Transformers"}
+  - {row: 59, key: switchgear,              label: "Switchgear"}
+  - {row: 60, key: panelboards,             label: "Panelboards"}
+  - {row: 61, key: thermal_imaging_qty,     label: "Thermal Imaging (qty of equipment)"}
+  - {row: 62, key: grounding_bonding,       label: "Grounding/Bonding"}
+  - {row: 63, key: electrical_megger_testing, label: "Electrical Megger Testing"}
+  - {row: 64, key: lightning_protection,    label: "Lightning Protection"}
+  - {row: 65, key: scada_elec_monitoring,   label: "SCADA Elec Monitoring & Controls (per device)"}
+  - {row: 66, key: elec_coord_study_verify, label: "Verify Elec Coord Study & Settings (per breaker/device)"}
+  - {row: 67, key: surge_protection_device, label: "Surge Protection Device (SPD or TVSS)"}
+  - {row: 68, key: sub_meters,              label: "Sub-Meters", catchall: true}
+  # --- Emergency Power (rows 70-77) ---
+  - {row: 70, key: emergency_lighting_fixtures, label: "Emergency Lighting Fixtures"}
+  - {row: 71, key: ups,                     label: "Uninterruptible Power Supply (UPS)"}
+  - {row: 72, key: battery_cabinet,         label: "Battery Cabinet"}
+  - {row: 73, key: ups_switchgear,          label: "UPS Switchgear"}
+  - {row: 74, key: ups_load_bank,           label: "UPS Load bank"}
+  - {row: 75, key: generator,               label: "Generator"}
+  - {row: 76, key: ats_mts,                 label: "ATS / MTS"}
+  - {row: 77, key: ist_emergency_power,     label: "Integrated System Testing (per device/piece ofequipment)", catchall: true}
+  # --- Access Control System (rows 79-85) ---
+  - {row: 79, key: door_sensor_limit_switch, label: "Door Sensor / Limit Switch (per device)"}
+  - {row: 80, key: card_readers,            label: "Card Readers"}
+  - {row: 81, key: magnetic_lock,           label: "Magnetic Lock"}
+  - {row: 82, key: push_button_control,     label: "Push Button Control"}
+  - {row: 83, key: motorized_door_operators, label: "Motorized Door Operators"}
+  - {row: 84, key: request_to_exit_devices, label: "Request To Exit Devices"}
+  - {row: 85, key: access_control_workstations, label: "Workstations", catchall: true}
+  # --- CCTV System (rows 87-88) ---
+  - {row: 87, key: cameras,                 label: "Cameras (per device)"}
+  - {row: 88, key: cctv_workstations,       label: "Workstations", catchall: true}
+  # --- PA System (rows 90-91) ---
+  - {row: 90, key: public_address,          label: "Public Address"}
+  - {row: 91, key: gai_tronics,             label: "Gai Tronics", catchall: true}
+  # --- Fire/Gas Detection (rows 93-102) ---
+  - {row: 93, key: smoke_detector_standard, label: "Smoke Detector - Standard"}
+  - {row: 94, key: duct_smoke_detector,     label: "Duct Smoke Detector"}
+  - {row: 95, key: speaker_horn_strobe,     label: "Speaker/Horn/Strobe Device"}
+  - {row: 96, key: gas_detectors,           label: "Gas Detectors"}
+  - {row: 97, key: heat_detectors,          label: "Heat Detectors"}
+  - {row: 98, key: fire_control_panel_annunciator, label: "Control Panel & Annunciator"}
+  - {row: 99, key: elevator_tie_in,         label: "Elevator Tie-In"}
+  - {row: 100, key: ahu_shutdown,           label: "AHU Shutdown (qty of AHUs)"}
+  - {row: 101, key: fire_smoke_dampers,     label: "Fire / Smoke Dampers"}
+  - {row: 102, key: clean_agent_push_buttons, label: "Clean Agent System - Push Buttons", catchall: true}
+  # --- Fire Suppression (rows 104-110) ---
+  - {row: 104, key: deluge_control_valve,   label: "Deluge Control Valve"}
+  - {row: 105, key: post_indicator_valve,   label: "Post Indicator Valve"}
+  - {row: 106, key: check_valve,            label: "Check Valve"}
+  - {row: 107, key: fire_hose_cabinet,      label: "Fire Hose Cabinet"}
+  - {row: 108, key: jockey_pump,            label: "Jockey Pump"}
+  - {row: 109, key: air_compressor_fire,    label: "Air Compressor"}
+  - {row: 110, key: clean_agent_system,     label: "Clean Agent System", catchall: true}
+  # --- Specialty Systems (rows 112-116) ---
+  - {row: 112, key: door_devices,           label: "Door Devices (mag lock, sensor, holder)"}
+  - {row: 113, key: indicator_light_sets,   label: "Indicator Light Sets"}
+  - {row: 114, key: intercom,               label: "Intercom"}
+  - {row: 115, key: nurse_call,             label: "Nurse Call (qty of patient rooms & nurse stations)"}
+  - {row: 116, key: specialty_other,        label: "Galley Equipment", catchall: true}
+  # --- Envelope (rows 118-126) ---
+  - {row: 118, key: curtainwall_system,     label: "Curtainwall System"}
+  - {row: 119, key: masonry_system,         label: "Masonry System"}
+  - {row: 120, key: precast_system,         label: "Precast System"}
+  - {row: 121, key: roofing_system,         label: "Roofing System"}
+  - {row: 122, key: concrete_system,        label: "Concrete System"}
+  - {row: 123, key: metal_paneling_system,  label: "Metal Paneling System"}
+  - {row: 124, key: soffit_system,          label: "Soffit System"}
+  - {row: 125, key: skylights,              label: "Skylights (qty)"}
+  - {row: 126, key: blower_door_testing,    label: "Blower Door Testing", catchall: true}
+  # --- Thermography (rows 128-134) ---
+  - {row: 128, key: thermography_electrical, label: "Electrical Equipment (Per Piece)"}
+  - {row: 129, key: thermography_mechanical, label: "Mechanical Equipment (Per Piece)"}
+  - {row: 130, key: thermography_exterior_wall, label: "Building Exterior Wall (Per 100 Linear Feet)"}
+  - {row: 131, key: thermography_interior_wall, label: "Building Interior Wall (Per 25 Linear Feet Per Floor)"}
+  - {row: 132, key: thermography_exterior_roof, label: "Building Exterior Roof (Per 300 Square Feet)"}
+  - {row: 133, key: thermography_roof_underside, label: "Building Roof Underside (Per 100 Square Feet)"}
+  - {row: 134, key: thermography_pipe_leak, label: "Insulated Piping Leak Inspection (Per 50 Linear Feet)", catchall: true}
+
+sections:
+  hvac: [6, 40]
+  plumbing: [42, 52]
+  electrical: [54, 68]
+  emergency_power: [70, 77]
+  access_control: [79, 85]
+  cctv: [87, 88]
+  pa: [90, 91]
+  fire_gas_detection: [93, 102]
+  fire_suppression: [104, 110]
+  specialty: [112, 116]
+  envelope: [118, 126]
+  thermography: [128, 134]

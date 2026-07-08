@@ -1,0 +1,40 @@
+# Manual WBS hours (PM col E) by project-size band; equipment-driven rows are computed, not here.
+# Bands by renovated SF.
+bands:
+  small:  {max_sf: 5000}
+  medium: {max_sf: 20000}
+  large:  {max_sf: 999999}
+manual_hours:              # cell -> hours, applied for all bands then scaled
+  "E30": 6    # 1.1 Project Management
+  "E33": 2    # 1.2 QA/QC
+  "E34": 4    # 1.3 CxAlloy Management
+  "E45": 2    # 2.4 CD Review
+  "E46": 1    # 2.5 Final CD Review
+  "E54": 2    # 3.1 Cx Plan (Div-01-present: adapt provided framework)
+  "E56": 1    # 3.3 OPR (Div-01-present; raise when Div 01 Gen Cx Reqs missing)
+  "E57": 1    # 3.4 BOD Review
+  "E69": 4    # 4.1 Cx Meetings
+  "E71": 3    # 4.2 Issues Log
+  "E72": 1    # 4.3 ATP Reviews
+  "E74": 4    # 4.4.1 Surveillance travel
+  "E75": 6    # 4.4.2 Surveillance site
+  "E76": 1    # 4.4.3 Site reports
+  "E85": 2    # 4.7 Startup review
+  "E91": 2    # 5.1 Test meetings
+  "E99": 6    # 5.4.1 FPT travel
+  "E104": 2   # 5.5 Trend reviews
+  "E110": 2   # 6.1 Training
+  "E112": 4   # 6.3 Cx Report
+  "E115": 1   # 6.6 Systems Manual (Div-01-present)
+  "E129": 6   # 7.2.2 Deferred/seasonal testing
+  "E130": 2   # 7.2.3 Report update
+trips:
+  "C73": 2    # surveillance trips
+  "C98": 2    # FPT trips
+software_months: 8
+# manual_hours above (E54/E56/E115) assume Division 01 General Commissioning
+# Requirements IS present and provides the Cx Plan/OPR/Systems Manual framework.
+# When Div 01 General Cx Requirements is absent, SES must author these documents
+# from scratch, so these additional hours are ADDED to the base manual_hours
+# (see populate_workbook.py: additive, not a replace) for missing_div01 projects.
+missing_div01_bump: {"E54": 2, "E56": 1, "E115": 1}

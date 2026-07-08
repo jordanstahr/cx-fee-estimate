@@ -1,0 +1,26 @@
+{
+  "date": "July 7, 2026",
+  "project_name": "\tDermatology & Plastics Relocation",
+  "ses_number": "\tSES Project #26036.000",
+  "opening": "This letter represents the proposal from Specialized Engineering Solutions (SES) to provide commissioning services for the Dermatology & Plastics Relocation project on the campus of Mosaic Life Care located in St. Joseph, Missouri...",
+  "description": "The project will consist of commissioning services for the Dermatology & Plastics Relocation...",
+  "software_months": "Provide up to 8 months of team access to commissioning management software.",
+  "integrated_test": "Perform integrated system testing including the RTU-7 economizer, hot-gas reheat, and humidification sequences...",
+  "systems": [
+    "Packaged Rooftop Unit RTU-7 (gas heat / DX cooling, economizer, hot-gas reheat, humidification, integral controls) - Base Scope",
+    "Existing Rooftop Units RTU-1 through RTU-6 - rebalancing verification and TAB field verification - Base Scope",
+    "Electric Duct Reheat Coils EDH-7 (5) - Base Scope",
+    "Electric Steam Humidifier HUM-7 - Base Scope",
+    "Exhaust Fans EF-1, EF-2, and EF-3 - Base Scope",
+    "Clinical Room Pressurization - Base Scope",
+    "HVAC Sequence of Operation - Base Scope",
+    "Natural Gas Piping to RTU-7 - Base Scope",
+    "Ductwork Leakage/Pressure Testing - Base Scope",
+    "Domestic Hot Water Recirculation Pump (DHWCP-1) and TMVs - Base Scope",
+    "Plumbing Fixtures - Base Scope",
+    "Domestic Water/DWV/Storm Piping Testing - Base Scope",
+    "TAB Field Verification - Base Scope"
+  ],
+  "fee_text": "We propose a fixed fee of $31,500 (Thirty-One Thousand, Five Hundred Dollars) for our Construction and Occupancy phase services...",
+  "expenses_text": "Estimated Expenses - $1,800"
+}

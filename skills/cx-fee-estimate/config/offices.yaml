@@ -1,0 +1,12 @@
+default: omaha
+offices:
+  - {key: omaha,        name: "Omaha, NE",         lat: 41.2565, lon: -95.9345, nearest_airport: OMA}
+  - {key: denver,       name: "Denver, CO",        lat: 39.7392, lon: -104.9903, nearest_airport: DEN}
+  - {key: charlotte,    name: "Charlotte, NC",     lat: 35.2271, lon: -80.8431, nearest_airport: CLT}
+  - {key: indianapolis, name: "Indianapolis, IN",  lat: 39.7684, lon: -86.1581, nearest_airport: IND}
+  - {key: philadelphia, name: "Philadelphia, PA",  lat: 39.9526, lon: -75.1652, nearest_airport: PHL}
+  - {key: ft_lauderdale,name: "Fort Lauderdale, FL",lat: 26.1224, lon: -80.1373, nearest_airport: FLL}
+  - {key: ogallala,     name: "Ogallala, NE",      lat: 41.1280, lon: -101.7199, nearest_airport: LBF}
+# city coords used when a project city is not geocoded live
+cities:
+  "st. joseph, mo": {lat: 39.7675, lon: -94.8467}
