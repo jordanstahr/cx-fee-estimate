@@ -159,8 +159,13 @@ again to a separate file:
 }
 ```
 ```
-python "<skill>/scripts/populate_workbook.py" --input alt5_input.json --out "Project – Alt 5 EV Chargers.xlsx"
+python "<skill>/scripts/populate_workbook.py" --input alt5_input.json --out "<base-estimate-name>_Alt5.xlsx"
 ```
+**Name each alternate file the same as the base estimate plus a small `_AltN` marker** — e.g. base
+`SES_Cx_Estimate_v7_jjs.xlsx` → alternate `SES_Cx_Estimate_v7_jjs_Alt5.xlsx`. Keep the rest of the
+filename identical so the alternate reads as the same project's estimate; the only difference is the
+`_AltN` suffix.
+
 `"alternate": true` makes it **lean** — it zeroes the standard management/meeting/report/trip hours
 and the Cx software month (the alternate rides on the base project's mobilization), so the fee is the
 alternate's equipment-driven hours plus whatever light coordination you add in `wbs_overrides`. Run
