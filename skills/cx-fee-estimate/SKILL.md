@@ -140,7 +140,11 @@ python "<skill>/scripts/populate_workbook.py" --input populate_input.json --out 
 `populate_workbook.py` copies the master (never edits it in place), zeroes every mapped row not
 populated this run (clean slate — no stale data from the template's dev history), writes Equipment
 Summary Qty/#Types + per-row sampling factor, WBS manual hours from `config/wbs_defaults.yaml`
-(bumped when Div 01 is missing), and metadata, and sets `fullCalcOnLoad` so Excel recalculates the
+(bumped when Div 01 is missing, and **auto-scaled by project size**: the management/coordination/
+site-visit cells are multiplied by a band factor chosen from the project's equipment-driven FPT
+field hours — a small fit-up stays at 1.0, a large central-plant building scales up, so you don't
+hand-bump management hours for big jobs; explicit `wbs_overrides` still win), and metadata, and sets
+`fullCalcOnLoad` so Excel recalculates the
 formula chain on open (openpyxl cannot compute formulas itself — see `references/model_notes.md`).
 It writes **no** per-equipment audit notes, travel note, or alternates tab into the workbook — the
 sheet is kept clean to match the SES example; that traceability lives in the assumptions memo, and

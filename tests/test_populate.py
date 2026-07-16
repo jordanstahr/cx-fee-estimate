@@ -24,6 +24,21 @@ def test_no_alternates_tab_and_recalc(tmp_path):
     assert "Alternates" not in wb.sheetnames   # alternates are separate estimates, not a tab
     assert wb.calculation.fullCalcOnLoad is True
 
+def test_management_scales_with_project_size(tmp_path):
+    # Management/coordination hours auto-scale with equipment-driven FPT field hours.
+    small = {"equipment": {"exhaust_fan": {"qty": 2, "types": 1}}}          # ~2 FPT hrs -> scale 1.0
+    o1 = tmp_path / "s.xlsx"
+    pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", small, o1)
+    e30_small = openpyxl.load_workbook(o1)["WBS"]["E30"].value
+    large = {"equipment": {"air_terminal_unit": {"qty": 200, "types": 2},   # ~140 FPT hrs -> large band
+                           "boiler": {"qty": 4, "types": 1},
+                           "rtu_packaged_new": {"qty": 6, "types": 1}}}
+    o2 = tmp_path / "l.xlsx"
+    pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", large, o2)
+    e30_large = openpyxl.load_workbook(o2)["WBS"]["E30"].value
+    assert e30_small == 6                 # small project stays at the base (scale 1.0)
+    assert e30_large > e30_small          # big project scales management up automatically
+
 def test_alternate_mode_is_lean(tmp_path):
     # A priced alternate rides on the base project's mobilization: no standard management
     # hours or Cx software; equipment-driven hours only (+ any explicit wbs_overrides).

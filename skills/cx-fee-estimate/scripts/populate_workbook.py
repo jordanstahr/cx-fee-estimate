@@ -1,7 +1,25 @@
 """Populate the SES Cx estimate workbook from an input dict."""
-import argparse, json, shutil
+import argparse, json, math, shutil
 import openpyxl
 import cfg
+
+
+def _size_scale(es, size_bands):
+    """Pick the management-hours scale factor from the equipment-driven FPT field hours.
+    Signal = sum over populated Equipment Summary rows of I(FPT-test factor) x Qty x sampling,
+    ceiled to 0.5 (mirrors the O138 total). Bands are checked low-to-high; first match wins."""
+    fpt = 0.0
+    for row in range(6, 135):
+        I = es.cell(row=row, column=9).value
+        C = es.cell(row=row, column=3).value
+        L = es.cell(row=row, column=12).value
+        if isinstance(I, (int, float)) and isinstance(C, (int, float)) and C:
+            fpt += I * C * (L if isinstance(L, (int, float)) else 1)
+    fpt = math.ceil(round(fpt, 6) * 2) / 2
+    for band in size_bands:
+        if fpt <= band["max_fpt_hours"]:
+            return band["scale"]
+    return 1.0
 
 # Per-equipment audit notes and the travel basis are intentionally NOT written into
 # the workbook — it is kept clean to match the SES example template. Those notes
@@ -46,6 +64,13 @@ def populate(template_path, inp, out_path):
             for cell, add in defaults["missing_div01_bump"].items():
                 hours[cell] = hours.get(cell, 0) + add
         hours.update(defaults["trips"])
+        # project-size auto-scaling: scale the size-driven cells by the band chosen from
+        # the equipment-driven FPT field hours (Equipment Summary O-total). Overrides win.
+        scale = _size_scale(es, defaults.get("size_bands", []))
+        rhu = lambda x: int(math.floor(x + 0.5))   # round half up
+        for cell in defaults.get("scalable_cells", []):
+            if cell in hours:
+                hours[cell] = rhu(hours[cell] * scale)
     hours.update(inp.get("wbs_overrides", {}))
     for cell, val in hours.items():
         wbs[cell] = val

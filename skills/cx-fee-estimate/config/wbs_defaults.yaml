@@ -1,10 +1,20 @@
-# Manual WBS hours (PM col E) by project-size band; equipment-driven rows are computed, not here.
-# Bands by renovated SF.
-bands:
-  small:  {max_sf: 5000}
-  medium: {max_sf: 20000}
-  large:  {max_sf: 999999}
-manual_hours:              # cell -> hours, applied for all bands then scaled
+# Manual WBS hours (PM col E); equipment-driven rows (submittal/PFC/FPT) are computed, not here.
+#
+# Project-size auto-scaling: the size-driven management/coordination cells (scalable_cells)
+# are multiplied by a scale factor chosen from the project's equipment-driven FPT field
+# hours (the Equipment Summary O-total = O138). This signal is always available and tracks
+# real commissioning workload (no reliance on SF or construction value). A small fit-up
+# stays at 1.0; a large central-plant building scales up so its management/site-visit/meeting
+# hours are realistic without hand-editing. Explicit wbs_overrides still win over the scaled
+# value. Bands are set so a ~55-hr fit-up sits in the 1.0 band.
+size_bands:
+  - {max_fpt_hours: 70,     scale: 1.0}   # small fit-up / single-system renovation
+  - {max_fpt_hours: 110,    scale: 1.75}  # mid-size building
+  - {max_fpt_hours: 999999, scale: 2.5}   # large multi-system / central-plant building
+# Only these cells scale with size (duration/coordination-driven). Per-deliverable cells
+# (QA/QC, CD review, Cx Plan, OPR, BOD, ATP, startup review, training, Systems Manual) stay flat.
+scalable_cells: ["E30", "E34", "E69", "E71", "E74", "E75", "E76", "E91", "E99", "E104", "E112", "E129", "E130", "C73", "C98"]
+manual_hours:              # cell -> base hours (small-project baseline; scaled per size_bands)
   "E30": 6    # 1.1 Project Management
   "E33": 2    # 1.2 QA/QC
   "E34": 4    # 1.3 CxAlloy Management
