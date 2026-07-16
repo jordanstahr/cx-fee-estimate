@@ -19,5 +19,5 @@ def test_proposal_master_has_alternates_caveat():
     # standalone alternate may need added hours for its own trips/meetings.
     d = docx.Document(TEMPLATE_DIR / "SES_Proposal_master.docx")
     text = "\n".join(p.text for p in d.paragraphs)
-    assert "incorporated into the base scope of work" in text
-    assert "standalone basis" in text and "testing trips, meetings" in text
+    assert "included in the base scope of work" in text
+    assert "pursued on its own" in text and "trips, meetings" in text
