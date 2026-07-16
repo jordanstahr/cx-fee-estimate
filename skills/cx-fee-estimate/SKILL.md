@@ -8,11 +8,12 @@ description: Use when building an SES commissioning fee estimate and proposal fo
 Turn a CD drawing set + Project Manual (spec) into a priced, client-ready commissioning proposal —
 for **any** project, from **drawings + specs alone**:
 1. **SES Cx Estimate workbook (.xlsx)** — the fixed-format estimate template, populated: Equipment
-   Summary Qty/#Types per equipment row, WBS manual hours, metadata/metrics, an **Alternates** fee
-   sheet, and the travel-basis note. Built with `scripts/populate_workbook.py`.
+   Summary Qty/#Types per equipment row, WBS manual hours, metadata/metrics. Kept clean (no extra
+   tabs). Each priced bid alternate is generated as its **own** standalone estimate file. Built with
+   `scripts/populate_workbook.py`.
 2. **Proposal letter (.docx)** — the fixed-format SES proposal, rewritten to be project-specific
    (date, Re-block/SES #, opening, description, Systems-As-Specified list, software term, fee,
-   expenses, Alternates) with every font/header/footer/boilerplate preserved. Built with
+   expenses, Alternates section) with every font/header/footer/boilerplate preserved. Built with
    `scripts/rewrite_proposal.py`.
 3. **RFI / scope-clarification email** — missing spec sections and open scope questions, ready to
    send to the design team.
@@ -115,7 +116,7 @@ memo (Phase 7) — the workbook itself is kept clean. The script's `expense_inpu
 
 ### Phase 4 — Populate
 Assemble a `populate_input.json` from the matched equipment (Phase 2), the WBS overrides implied by
-the scope gate (e.g. `missing_div01`), the metadata (Phase 1), any alternates, and the travel result
+the scope gate (e.g. `missing_div01`), the metadata (Phase 1), and the travel result
 (Phase 3):
 ```json
 {
@@ -124,14 +125,13 @@ the scope gate (e.g. `missing_div01`), the metadata (Phase 1), any alternates, a
   "wbs_overrides": {},
   "software_months": 8,
   "expense_inputs": {"F140_miles": 0, "E140_flights": 1, "...": "..."},
-  "metadata": {"project": "...", "construction_value": 0, "sf": 0},
-  "alternates": [{"no": "5", "desc": "...", "scope": "Yes", "hrs": 4, "fee": 1200, "note": "..."}]
+  "metadata": {"project": "...", "construction_value": 0, "sf": 0}
 }
 ```
 Keep per-equipment audit notes and the travel basis OUT of `populate_input.json` — the workbook is
 kept clean to match the SES example. Those go into the assumptions memo via Phase 7's
-`equipment_notes` and `travel_basis` (the `alternates[].note` DOES belong here — it fills the
-Alternates sheet's Notes column).
+`equipment_notes` and `travel_basis`. Bid alternates are NOT written into this workbook either —
+each priced alternate is its own estimate (Phase 4b below).
 
 Then populate the workbook:
 ```
@@ -140,11 +140,32 @@ python "<skill>/scripts/populate_workbook.py" --input populate_input.json --out 
 `populate_workbook.py` copies the master (never edits it in place), zeroes every mapped row not
 populated this run (clean slate — no stale data from the template's dev history), writes Equipment
 Summary Qty/#Types + per-row sampling factor, WBS manual hours from `config/wbs_defaults.yaml`
-(bumped when Div 01 is missing), metadata, and the Alternates sheet, and sets `fullCalcOnLoad` so
-Excel recalculates the formula chain on open (openpyxl cannot compute formulas itself — see
-`references/model_notes.md`). It writes **no** per-equipment audit notes or travel note into the
-workbook — the sheet is kept clean to match the SES example; that traceability lives in the
-assumptions memo instead.
+(bumped when Div 01 is missing), and metadata, and sets `fullCalcOnLoad` so Excel recalculates the
+formula chain on open (openpyxl cannot compute formulas itself — see `references/model_notes.md`).
+It writes **no** per-equipment audit notes, travel note, or alternates tab into the workbook — the
+sheet is kept clean to match the SES example; that traceability lives in the assumptions memo, and
+alternates are separate estimates (next).
+
+### Phase 4b — Per-alternate estimates
+Each **priced** bid alternate (one with real Cx scope) becomes its **own** standalone estimate,
+"like its own project." For each, build a lean `populate_input.json` and run `populate_workbook.py`
+again to a separate file:
+```json
+{
+  "alternate": true,
+  "equipment": {"panelboards": {"qty": 1, "types": 1}, "spd": {"qty": 1, "types": 1}},
+  "wbs_overrides": {"E30": 1, "E69": 1, "E112": 1},
+  "metadata": {"project": "<Project> – Alternate #5 (EV Chargers)", "construction_value": 0, "sf": 0}
+}
+```
+```
+python "<skill>/scripts/populate_workbook.py" --input alt5_input.json --out "Project – Alt 5 EV Chargers.xlsx"
+```
+`"alternate": true` makes it **lean** — it zeroes the standard management/meeting/report/trip hours
+and the Cx software month (the alternate rides on the base project's mobilization), so the fee is the
+alternate's equipment-driven hours plus whatever light coordination you add in `wbs_overrides`. Run
+`recompute_fee.py` on each alternate file for its own fee, and reference that fee in the proposal's
+Alternates section. Bid alternates with no Cx scope get no file — just note them as $0 if listed.
 
 ### Phase 5 — QA
 ```

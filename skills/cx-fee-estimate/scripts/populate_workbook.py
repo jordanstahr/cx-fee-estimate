@@ -1,7 +1,6 @@
 """Populate the SES Cx estimate workbook from an input dict."""
 import argparse, json, shutil
 import openpyxl
-from openpyxl.styles import Font, Alignment, Border, Side
 import cfg
 
 # Per-equipment audit notes and the travel basis are intentionally NOT written into
@@ -31,18 +30,26 @@ def populate(template_path, inp, out_path):
         if samp is not None:
             es.cell(row=row, column=12).value = samp
 
-    # 3. WBS manual hours from defaults (+ Div01 bump) then overrides
+    # 3. WBS manual hours. Zero the standard manual + trip cells first so nothing leaks
+    #    from the template's own dev history, then apply. A base project uses wbs_defaults
+    #    (+ Div01 bump). A priced alternate ("alternate": true) is LEAN — it rides on the
+    #    base project's mobilization, so it carries only equipment-driven hours plus any
+    #    explicit wbs_overrides (and no separate Cx software month).
     defaults = cfg.load("wbs_defaults")
-    hours = dict(defaults["manual_hours"])
-    if inp.get("missing_div01"):
-        for cell, add in defaults["missing_div01_bump"].items():
-            hours[cell] = hours.get(cell, 0) + add
+    for cell in list(defaults["manual_hours"]) + list(defaults["trips"]):
+        wbs[cell] = 0
+    if inp.get("alternate"):
+        hours = {}
+    else:
+        hours = dict(defaults["manual_hours"])
+        if inp.get("missing_div01"):
+            for cell, add in defaults["missing_div01_bump"].items():
+                hours[cell] = hours.get(cell, 0) + add
+        hours.update(defaults["trips"])
     hours.update(inp.get("wbs_overrides", {}))
     for cell, val in hours.items():
         wbs[cell] = val
-    for cell, val in defaults["trips"].items():
-        wbs[cell] = val
-    wbs["C148"] = inp.get("software_months", defaults["software_months"])
+    wbs["C148"] = inp.get("software_months", 0 if inp.get("alternate") else defaults["software_months"])
 
     # 4. expense inputs (rows 140/141) mapped by symbolic name
     ei = inp.get("expense_inputs", {})
@@ -57,37 +64,13 @@ def populate(template_path, inp, out_path):
     if md.get("construction_value"): summ["C27"] = md["construction_value"]
     if md.get("sf"): summ["C28"] = md["sf"]
 
-    # 6. Alternates sheet
-    _write_alternates(wb, inp.get("alternates", []))
+    # Alternates are NOT a tab on this workbook. Each priced bid alternate is its own
+    # standalone estimate — call populate() again per alternate with "alternate": true,
+    # the alternate's equipment scope, and a project name like "<Project> - Alternate #N".
 
     wb.calculation.fullCalcOnLoad = True; wb.calculation.calcId = 0
     wb.save(out_path)
     return out_path
-
-def _write_alternates(wb, alts):
-    """Create/replace the Alternates sheet listing bid-alternate Cx scope, hours, and fee."""
-    if "Alternates" in wb.sheetnames: del wb["Alternates"]
-    ws = wb.create_sheet("Alternates", index=wb.sheetnames.index("Summary")+1)
-    thin = Side(style="thin", color="808080"); bord = Border(thin,thin,thin,thin)
-    bold = Font(bold=True); wrap = Alignment(wrap_text=True, vertical="top")
-    ws["A1"] = "COMMISSIONING FEE - BID ALTERNATES"; ws["A1"].font = Font(bold=True, size=13)
-    ws["A2"] = "=Summary!B2"
-    hdr = ["Alt No.","Description","Cx Scope?","Add'l Cx Hrs","Add'l Cx Fee","Notes / Basis"]
-    for c,h in enumerate(hdr,1):
-        cell = ws.cell(row=6, column=c, value=h); cell.font=bold; cell.border=bord; cell.alignment=wrap
-    r = 7
-    for a in alts:
-        ws.cell(row=r,column=1,value=a["no"]).border=bord
-        ws.cell(row=r,column=2,value=a["desc"]).border=bord
-        ws.cell(row=r,column=3,value=a["scope"]).border=bord
-        ws.cell(row=r,column=4,value=a["hrs"]).border=bord
-        fc = ws.cell(row=r,column=5,value=a["fee"]); fc.border=bord; fc.number_format='$#,##0'
-        ws.cell(row=r,column=6,value=a["note"]).border=bord
-        r += 1
-    ws.cell(row=r, column=2, value="TOTAL - Alternates Cx").font = bold
-    tc = ws.cell(row=r, column=5, value=f"=SUM(E7:E{r-1})"); tc.number_format='$#,##0'; tc.font=bold
-    for col,w in zip("ABCDEF",[8,42,12,12,12,60]): ws.column_dimensions[col].width = w
-    ws.sheet_view.showGridLines = False
 
 def main():
     ap = argparse.ArgumentParser()

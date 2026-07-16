@@ -19,10 +19,24 @@ def test_unmapped_rows_zeroed(tmp_path):
     wb = _populate(tmp_path); es = wb["Equipment Summary"]
     assert (es.cell(row=54, column=3).value or 0) == 0   # lighting ctrl panel (electrical) stays 0
 
-def test_alternates_sheet_and_recalc(tmp_path):
+def test_no_alternates_tab_and_recalc(tmp_path):
     wb = _populate(tmp_path)
-    assert "Alternates" in wb.sheetnames
+    assert "Alternates" not in wb.sheetnames   # alternates are separate estimates, not a tab
     assert wb.calculation.fullCalcOnLoad is True
+
+def test_alternate_mode_is_lean(tmp_path):
+    # A priced alternate rides on the base project's mobilization: no standard management
+    # hours or Cx software; equipment-driven hours only (+ any explicit wbs_overrides).
+    inp = {"alternate": True,
+           "equipment": {"exhaust_fan": {"qty": 1, "types": 1}},
+           "metadata": {"project": "Proj - Alternate #5"}}
+    out = tmp_path / "alt.xlsx"
+    pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", inp, out)
+    wb = openpyxl.load_workbook(out); w = wb["WBS"]
+    assert (w["E30"].value or 0) == 0     # no standard PM management
+    assert (w["E69"].value or 0) == 0     # no standard meetings
+    assert (w["C148"].value or 0) == 0    # no separate Cx software
+    assert wb["Equipment Summary"]["C21"].value == 1   # alternate equipment written
 
 def test_no_audit_notes_written(tmp_path):
     # per-equipment notes must NOT be written into the workbook (kept clean like the
