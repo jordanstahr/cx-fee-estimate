@@ -1,6 +1,13 @@
 # Each field: how to find the paragraph (anchor substring) + what kind.
 fields:
   date:            {anchor: "", index: 0, kind: para}
+  # Recipient block (near the top, before the opening). Anchors match the master's text;
+  # document order keeps them ahead of the same strings that appear later in the body.
+  recipient_company: {anchor: "Capital Performance Management", kind: para}
+  recipient_addr1:   {anchor: "5325 Faraon Street", kind: para}
+  recipient_addr2:   {anchor: "Missouri 64506", kind: para}
+  recipient_attn:    {anchor: "Attn:", kind: para}
+  salutation:        {anchor: "Dear ", kind: para}
   project_name:    {anchor: "\tMosaic Cath", kind: para}   # Re-block project line (must not match "Re:\tMosaic Life Care")
   ses_number:      {anchor: "SES Project #", kind: para}
   opening:         {anchor: "This letter represents the proposal", kind: para}

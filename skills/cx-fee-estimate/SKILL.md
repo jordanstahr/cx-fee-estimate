@@ -190,8 +190,10 @@ double-counts/misses the WBS `G` (travel-days) term at nonzero values — curren
 so the QA number isn't silently wrong for that run (see `references/model_notes.md`).
 
 ### Phase 6 — Proposal
-Assemble `proposal_input.json` (project name, SES #, date, opening/description text, systems list,
-software months, fee text, expenses text) from the same confirmed data, then:
+Assemble `proposal_input.json` (project name, SES #, date, recipient block
+[`recipient_company`/`recipient_addr1`/`recipient_addr2`/`recipient_attn`/`salutation`],
+opening/description text, systems list, software months, fee text, expenses text) from the same
+confirmed data, then:
 ```
 python "<skill>/scripts/rewrite_proposal.py" --input proposal_input.json --out "Project Proposal.docx"
 ```

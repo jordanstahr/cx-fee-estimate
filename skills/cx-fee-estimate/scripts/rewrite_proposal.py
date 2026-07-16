@@ -18,7 +18,8 @@ def rewrite(template_path, inp, out_path):
     d = docx.Document(template_path)
     fields = cfg.load("proposal_map")["fields"]
     P = d.paragraphs
-    simple = ["date","project_name","ses_number","opening","description",
+    simple = ["date","recipient_company","recipient_addr1","recipient_addr2","recipient_attn",
+              "salutation","project_name","ses_number","opening","description",
               "software_months","integrated_test","fee","expenses"]
     keymap = {"fee":"fee_text","expenses":"expenses_text"}
     for f in simple:
