@@ -24,6 +24,14 @@ def make(inp, out_dir):
     for fl in inp.get("flags", []): memo.append(f"- {fl}")
     memo.append("\n## Missing spec sections")
     for m in miss: memo.append(f"- {m}")
+    eq_notes = inp.get("equipment_notes", [])
+    if eq_notes:
+        memo.append("\n## Equipment notes")
+        for e in eq_notes: memo.append(f"- {e}")
+    travel = inp.get("travel_basis")
+    if travel:
+        memo.append("\n## Travel basis")
+        memo.append(f"- {travel}")
     memo_path = out / "assumptions_memo.md"; memo_path.write_text("\n".join(memo), encoding="utf-8")
 
     tbl = [f"# Extraction Tables - {proj}", ""]

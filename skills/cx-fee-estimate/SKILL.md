@@ -109,8 +109,9 @@ airport proximity at both ends, which the script does not compute (`nearest_airp
 `offices.yaml` is reference metadata for that judgment, not a formula input). **Prompt the user**
 whenever `office_prompt` or the travel `prompt` is true, surfacing the recommendation and the
 reason so the user can confirm or override with airport knowledge the script doesn't have.
-Otherwise apply the recommendation silently and carry it into the workbook as an audit note. The
-script's `expense_inputs` feed `populate_workbook.py`'s `expense_inputs` block directly.
+Otherwise apply the recommendation silently and record it as the `travel_basis` in the assumptions
+memo (Phase 7) — the workbook itself is kept clean. The script's `expense_inputs` feed
+`populate_workbook.py`'s `expense_inputs` block directly.
 
 ### Phase 4 — Populate
 Assemble a `populate_input.json` from the matched equipment (Phase 2), the WBS overrides implied by
@@ -118,16 +119,20 @@ the scope gate (e.g. `missing_div01`), the metadata (Phase 1), any alternates, a
 (Phase 3):
 ```json
 {
-  "equipment": {"rtu_packaged_new": {"qty": 4, "types": 1, "note": "..."}, "...": {}},
+  "equipment": {"rtu_packaged_new": {"qty": 4, "types": 1}, "...": {}},
   "missing_div01": false,
   "wbs_overrides": {},
   "software_months": 8,
   "expense_inputs": {"F140_miles": 0, "E140_flights": 1, "...": "..."},
   "metadata": {"project": "...", "construction_value": 0, "sf": 0},
-  "alternates": [{"no": "5", "desc": "...", "scope": "Yes", "hrs": 4, "fee": 1200, "note": "..."}],
-  "travel_note": "Nearest office: Omaha, NE (x mi) - fly, 1 trip, 2 nights."
+  "alternates": [{"no": "5", "desc": "...", "scope": "Yes", "hrs": 4, "fee": 1200, "note": "..."}]
 }
 ```
+Keep per-equipment audit notes and the travel basis OUT of `populate_input.json` — the workbook is
+kept clean to match the SES example. Those go into the assumptions memo via Phase 7's
+`equipment_notes` and `travel_basis` (the `alternates[].note` DOES belong here — it fills the
+Alternates sheet's Notes column).
+
 Then populate the workbook:
 ```
 python "<skill>/scripts/populate_workbook.py" --input populate_input.json --out "Project Cx Estimate.xlsx"
@@ -135,9 +140,11 @@ python "<skill>/scripts/populate_workbook.py" --input populate_input.json --out 
 `populate_workbook.py` copies the master (never edits it in place), zeroes every mapped row not
 populated this run (clean slate — no stale data from the template's dev history), writes Equipment
 Summary Qty/#Types + per-row sampling factor, WBS manual hours from `config/wbs_defaults.yaml`
-(bumped when Div 01 is missing), metadata, the Alternates sheet, the travel note, and sets
-`fullCalcOnLoad` so Excel recalculates the formula chain on open (openpyxl cannot compute formulas
-itself — see `references/model_notes.md`).
+(bumped when Div 01 is missing), metadata, and the Alternates sheet, and sets `fullCalcOnLoad` so
+Excel recalculates the formula chain on open (openpyxl cannot compute formulas itself — see
+`references/model_notes.md`). It writes **no** per-equipment audit notes or travel note into the
+workbook — the sheet is kept clean to match the SES example; that traceability lives in the
+assumptions memo instead.
 
 ### Phase 5 — QA
 ```
@@ -169,10 +176,12 @@ the fee match the recomputed total from Phase 5.
 python "<skill>/scripts/make_extras.py" --input extras_input.json --out "Cx Estimate Extras/"
 ```
 Emits three files from one input (missing spec sections, open questions, decisions made at each
-prompt, flags carried from Phase 2, and the per-discipline extraction rows from Phase 1):
-`rfi_email.md` (scope-clarification email), `assumptions_memo.md` (every decision + every flag,
-including the catch-all placements from Phase 2), and `extraction_tables.md` (source-cited
-Qty/#Types tables per discipline, for defensibility).
+prompt, flags carried from Phase 2, the per-discipline extraction rows from Phase 1, plus
+`equipment_notes` and `travel_basis` — the per-equipment notes and travel decision that are kept OUT
+of the clean workbook): `rfi_email.md` (scope-clarification email), `assumptions_memo.md` (every
+decision + every flag + equipment notes + travel basis, including the catch-all placements from
+Phase 2), and `extraction_tables.md` (source-cited Qty/#Types tables per discipline, for
+defensibility).
 
 ### Phase 8 — Deliver
 Report all file paths: the workbook, the proposal, and the three extras files. Summarize the flags

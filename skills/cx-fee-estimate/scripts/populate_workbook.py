@@ -4,7 +4,9 @@ import openpyxl
 from openpyxl.styles import Font, Alignment, Border, Side
 import cfg
 
-NOTE_COL = 17  # column Q for per-row audit notes
+# Per-equipment audit notes and the travel basis are intentionally NOT written into
+# the workbook — it is kept clean to match the SES example template. Those notes
+# flow into the assumptions memo instead (see make_extras.py).
 
 def populate(template_path, inp, out_path):
     shutil.copy(template_path, out_path)
@@ -28,8 +30,6 @@ def populate(template_path, inp, out_path):
         samp = v.get("sampling", by_key[key].get("sampling"))
         if samp is not None:
             es.cell(row=row, column=12).value = samp
-        if v.get("note"):
-            es.cell(row=row, column=NOTE_COL).value = v["note"]
 
     # 3. WBS manual hours from defaults (+ Div01 bump) then overrides
     defaults = cfg.load("wbs_defaults")
@@ -59,10 +59,6 @@ def populate(template_path, inp, out_path):
 
     # 6. Alternates sheet
     _write_alternates(wb, inp.get("alternates", []))
-
-    # 7. travel note
-    if inp.get("travel_note"):
-        wbs["B154"] = inp["travel_note"]; wbs["B154"].font = Font(italic=True, size=9)
 
     wb.calculation.fullCalcOnLoad = True; wb.calculation.calcId = 0
     wb.save(out_path)

@@ -23,3 +23,17 @@ def test_alternates_sheet_and_recalc(tmp_path):
     wb = _populate(tmp_path)
     assert "Alternates" in wb.sheetnames
     assert wb.calculation.fullCalcOnLoad is True
+
+def test_no_audit_notes_written(tmp_path):
+    # per-equipment notes must NOT be written into the workbook (kept clean like the
+    # SES example); a "note" in the input is ignored by populate.
+    inp = json.load(open("tests/fixtures/derm/populate_input.json", encoding="utf-8"))
+    inp["equipment"]["rtu_existing"]["note"] = "AUDIT NOTE SHOULD NOT APPEAR"
+    out = tmp_path / "clean.xlsx"
+    pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", inp, out)
+    wb = openpyxl.load_workbook(out)
+    es = wb["Equipment Summary"]
+    q_notes = [es.cell(row=r, column=17).value for r in range(1, 150)
+               if es.cell(row=r, column=17).value is not None]
+    assert q_notes == [], f"workbook column Q should be empty, found {q_notes}"
+    assert wb["WBS"]["B154"].value is None   # no travel note written to the sheet
