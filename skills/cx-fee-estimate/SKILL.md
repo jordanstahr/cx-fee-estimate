@@ -224,18 +224,31 @@ double-counts/misses the WBS `G` (travel-days) term at nonzero values — curren
 so the QA number isn't silently wrong for that run (see `references/model_notes.md`).
 
 ### Phase 6 — Proposal
-Assemble `proposal_input.json` (project name, SES #, date, recipient block
-[`recipient_company`/`recipient_addr1`/`recipient_addr2`/`recipient_attn`/`salutation`],
-opening/description text, systems list, software months, fee text, expenses text) from the same
-confirmed data, then:
+Assemble `proposal_input.json` from the same confirmed data and generate the **Kenny-format**
+letter (see the Takeoff methodology section above). Fields:
+- **Header/meta:** `date`, `project_name`, `ses_number`, recipient block
+  (`recipient_company`/`recipient_addr1`/`recipient_addr2`/`recipient_attn`/`salutation`),
+  `opening`, `description`.
+- **Quantified scope bullets:** `software_months` (full sentence), `site_obs` ("Perform up to N
+  site observations…"), `meetings` ("Lead up to N commissioning coordination meetings…"),
+  `integrated_test`.
+- **`systems`** — the Commissioned-Systems list with **sampling shown** ("Plumbing fixtures (15%) –
+  6 of 40", "Fire alarm integration with HVAC – 1", etc.). Grown/trimmed to match.
+- **`exclusions`** (optional) — overrides the master's standard boilerplate exclusions when the
+  project differs (e.g. an alternate carve-out). Omit to keep the standard set.
+- **`alternates`** — one line per priced alternate: "Alternate No. N (desc) … $X in addition to
+  base fee." Omit/empty → the alternates list clears to none (only the caveat remains).
+- **`fee_text`** — the **lump sum = labor + software**, rounded, with the itemized breakdown
+  (N trips, N meetings, N days FPT, 1 day TAB, 1 seasonal visit). **`expenses_text`** — the
+  reimbursable estimate, stated separately.
 ```
 python "<skill>/scripts/rewrite_proposal.py" --input proposal_input.json --out "Project Proposal.docx"
 ```
 `rewrite_proposal.py` matches each field by **anchor text** (`config/proposal_map.yaml`) and
-replaces **run-0 text only** in that paragraph — so fonts, styles, headers, and footers survive
-untouched even after the project-specific edit. The Systems-As-Specified list is grown or trimmed to
-match the confirmed systems list. Double-check the fee text and any numeral-vs-words rendering of
-the fee match the recomputed total from Phase 5.
+replaces **run-0 text only** — so fonts, styles, headers, and footers survive untouched. Exclusions
+and Services-by-Owner ship as standard boilerplate in the master and only need input when a project
+differs. Double-check the lump-sum figure and its numeral-vs-words rendering match the Phase-5
+recompute (labor + software), and that expenses are shown separately.
 
 ### Phase 7 — Extras
 ```

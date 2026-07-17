@@ -16,6 +16,13 @@ def test_end_to_end_dermatology(tmp_path):
     prin = json.load(open("tests/fixtures/derm/proposal_input.json", encoding="utf-8"))
     docx_out = tmp_path / "prop.docx"
     rp.rewrite(TEMPLATE_DIR / "SES_Proposal_master.docx", prin, docx_out)
-    text = "\n".join(p.text for p in docx.Document(docx_out).paragraphs)
-    assert "Cath Lab" not in text and "$31,500" in text
-    assert sum(1 for p in docx.Document(docx_out).paragraphs if p.text.strip().endswith("Base Scope")) == 13
+    dd = docx.Document(docx_out)
+    text = "\n".join(p.text for p in dd.paragraphs)
+    assert "Cath Lab" not in text and "$25,000" in text
+    # Kenny-format proposal: quantified Commissioned-Systems list (sampling shown) + Exclusions
+    from docx.text.paragraph import Paragraph
+    hdr = next(p for p in dd.paragraphs if "Commissioned Systems" in p.text)
+    body = hdr._parent; n = 0; el = hdr._p.getnext()
+    while el is not None and el.tag.endswith('}p') and Paragraph(el, body).style.name == "List Paragraph":
+        n += 1; el = el.getnext()
+    assert n == 13 and "(15%)" in text

@@ -1,26 +1,39 @@
 {
-  "date": "July 7, 2026",
+  "date": "July 17, 2026",
   "project_name": "\tDermatology & Plastics Relocation",
   "ses_number": "\tSES Project #26036.000",
   "opening": "This letter represents the proposal from Specialized Engineering Solutions (SES) to provide commissioning services for the Dermatology & Plastics Relocation project on the campus of Mosaic Life Care located in St. Joseph, Missouri...",
   "description": "The project will consist of commissioning services for the Dermatology & Plastics Relocation...",
   "software_months": "Provide up to 8 months of team access to commissioning management software.",
-  "integrated_test": "Perform integrated system testing including the RTU-7 economizer, hot-gas reheat, and humidification sequences...",
+  "site_obs": "Perform up to 2 site observations during the project. Scope of field observations will be as follows:",
+  "meetings": "Lead up to 4 commissioning coordination meetings throughout the project.",
+  "integrated_test": "Perform integrated system testing of the commissioned systems, including control sequences, interlocks, and responses to abnormal and life-safety conditions - including the RTU-7 fire-alarm duct-smoke shutdown and freeze protection, and the humidifier high-limit safety. Commissioning of the fire alarm system itself is by others.",
   "systems": [
-    "Packaged Rooftop Unit RTU-7 (gas heat / DX cooling, economizer, hot-gas reheat, humidification, integral controls) - Base Scope",
-    "Existing Rooftop Units RTU-1 through RTU-6 - rebalancing verification and TAB field verification - Base Scope",
-    "Electric Duct Reheat Coils EDH-7 (5) - Base Scope",
-    "Electric Steam Humidifier HUM-7 - Base Scope",
-    "Exhaust Fans EF-1, EF-2, and EF-3 - Base Scope",
-    "Clinical Room Pressurization - Base Scope",
-    "HVAC Sequence of Operation - Base Scope",
-    "Natural Gas Piping to RTU-7 - Base Scope",
-    "Ductwork Leakage/Pressure Testing - Base Scope",
-    "Domestic Hot Water Recirculation Pump (DHWCP-1) and TMVs - Base Scope",
-    "Plumbing Fixtures - Base Scope",
-    "Domestic Water/DWV/Storm Piping Testing - Base Scope",
-    "TAB Field Verification - Base Scope"
+    "Rooftop unit - new packaged DX with humidification and reheat (RTU-7) - 1",
+    "Existing rooftop units - rebalance / reconnection verification (50%) - 3 of 6",
+    "Electric duct reheat coils (EDH-7) - 5",
+    "Steam humidifier (HUM-7) - 1",
+    "Exhaust fans - 3",
+    "Domestic hot water recirculation pump - 1",
+    "Master thermostatic mixing valve - 1",
+    "Plumbing fixtures (15%) - 6 of 40",
+    "Lighting control / occupancy-sensor zones (15%) - 5 of 35",
+    "Fire alarm integration with HVAC (RTU-7 duct-smoke shutdown) - 1",
+    "Test and balance report review and field verification - 1",
+    "Ductwork and piping leakage-test report review",
+    "Review of fire alarm and life-safety acceptance documentation (fire alarm system commissioned by others)"
   ],
-  "fee_text": "We propose a fixed fee of $31,500 (Thirty-One Thousand, Five Hundred Dollars) for our Construction and Occupancy phase services...",
-  "expenses_text": "Estimated Expenses - $1,800"
+  "exclusions": [
+    "Commissioning of the fire alarm and life-safety systems (existing); SES reviews the fire alarm / life-safety acceptance documentation only.",
+    "Re-commissioning of existing systems beyond the six existing rooftop units noted for rebalancing.",
+    "EV charging equipment and associated electrical distribution, except as priced under Alternate No. 5.",
+    "Contractor equipment, labor, and instrumentation required to perform testing.",
+    "Contractor's fees for issue resolution and functional-readiness confirmation testing.",
+    "Cost of repeat testing beyond the first failed attempt."
+  ],
+  "alternates": [
+    "Alternate No. 5 (EV Chargers) - new electrical distribution (Panel EV, integral surge protection, utility metering, and the EV charging equipment); $2,800 in addition to base fee."
+  ],
+  "fee_text": "We propose a lump sum fee of $25,000 (Twenty-Five Thousand Dollars) for our Construction, Acceptance, and Occupancy phase commissioning services. This includes up to 8 months of commissioning management software, 2 site observation trips and 4 coordination meetings during construction, approximately 4 days onsite for functional performance testing, 1 day for test and balance verification, and 1 site visit for seasonal/deferred testing.",
+  "expenses_text": "Estimated Expenses - $2,000"
 }

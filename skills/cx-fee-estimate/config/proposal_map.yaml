@@ -13,7 +13,13 @@ fields:
   opening:         {anchor: "This letter represents the proposal", kind: para}
   description:     {anchor: "The project will consist of commissioning services", kind: para}
   software_months: {anchor: "months of team access to commissioning", kind: para}
-  integrated_test: {anchor: "Perform Cath Lab integrated system testing", kind: para}
-  systems_list:    {anchor: "Systems (As Specified):", kind: list_after, count_field: systems}
-  fee:             {anchor: "We propose a fixed fee", kind: para}
+  # Quantified scope bullets (Kenny method: state the counts).
+  site_obs:        {anchor: "site observations during the project", kind: para}
+  meetings:        {anchor: "commissioning coordination meetings throughout", kind: para}
+  integrated_test: {anchor: "integrated system testing", kind: para}
+  # Kenny-format lists. Each grows/trims the List Paragraphs following its anchor.
+  systems_list:    {anchor: "Commissioned Systems", kind: list_after, count_field: systems}
+  exclusions_list: {anchor: "Exclusions", kind: list_after, count_field: exclusions}
+  alternates_list: {anchor: "Alternates accepted with the Base Bid", kind: list_after, count_field: alternates}
+  fee:             {anchor: "We propose a", kind: para}
   expenses:        {anchor: "Estimated Expenses", kind: para}

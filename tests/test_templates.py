@@ -18,10 +18,14 @@ def test_work_plan_expense_block_references_wbs():
             f"Work Plan F{wpr} should reference WBS!F{wbr}"
 
 def test_proposal_master_has_anchors():
+    # Kenny-format master: quantified Commissioned-Systems header, Exclusions and
+    # Services-by-Owner sections, fee + expenses anchors.
     d = docx.Document(TEMPLATE_DIR / "SES_Proposal_master.docx")
     text = "\n".join(p.text for p in d.paragraphs)
-    for anchor in ["Systems (As Specified):", "We propose a fixed fee", "Estimated Expenses"]:
-        assert anchor in text
+    for anchor in ["Commissioned Systems", "Exclusions", "Services by Owner",
+                   "We propose a", "Estimated Expenses",
+                   "Alternates accepted with the Base Bid"]:
+        assert anchor in text, f"master missing anchor: {anchor}"
 
 def test_proposal_master_has_alternates_caveat():
     # Standing boilerplate: alternate incorporated into base if selected together;
