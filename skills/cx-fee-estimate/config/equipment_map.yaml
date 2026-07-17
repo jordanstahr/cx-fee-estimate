@@ -8,16 +8,20 @@ rows:
   # --- HVAC (rows 6-40) ---
   - {row: 6,  key: rtu_packaged_new,        label: "Air Handling Unit (AHU)"}
   - {row: 7,  key: rtu_existing,            label: "Existing RTU", sampling: 0.5}
-  - {row: 8,  key: dx_split,                label: "DX A/C Split System (condenser & evap)"}
+  # Consolidate like-equipment into ONE row (Kenny methodology): all DX / split /
+  # heat-pump condensing units → dx_split; don't split VFD vs non-VFD pumps unless
+  # the schedules genuinely differ. Sampling defaults below follow Kenny's canonical
+  # rates for high-count populations (see references/model_notes.md, "takeoff logic").
+  - {row: 8,  key: dx_split,                label: "DX A/C Split System (condenser & evap)", sampling: 0.5}
   - {row: 9,  key: erv,                     label: "Energy Recovery Ventilator (ERV)"}
   - {row: 10, key: mau,                     label: "Make-up Air Unit (MAU)"}
-  - {row: 11, key: fcu,                     label: "Fan Coil Unit (FCU)"}
-  - {row: 12, key: heat_pump,               label: "Heat Pumps (HP)"}
+  - {row: 11, key: fcu,                     label: "Fan Coil Unit (FCU)", sampling: 0.5}
+  - {row: 12, key: heat_pump,               label: "Heat Pumps (HP)", sampling: 0.5}
   - {row: 13, key: finned_tube_radiator,    label: "Finned Tube Radiator (per section)"}
   - {row: 14, key: louvers,                 label: "Louvers (actuated / motorized)"}
   - {row: 15, key: elec_duct_reheat,        label: "Electric Duct Reheat Coil"}
   - {row: 16, key: humidifier,              label: "Humidifier"}
-  - {row: 17, key: air_terminal_unit,       label: "Air Terminal Unit (ATU)"}
+  - {row: 17, key: air_terminal_unit,       label: "Air Terminal Unit (ATU)", sampling: 0.2}   # VAV/terminals: sample 20%
   - {row: 18, key: elec_duct_reheat_2,      label: "Electric Duct Reheat Coil"}
   - {row: 19, key: pumps_vfd,               label: "Pumps w/ VFDs"}
   - {row: 20, key: pumps_no_vfd,            label: "Pumps w/out VFDs"}
@@ -39,10 +43,10 @@ rows:
   - {row: 36, key: tab_air_systems,         label: "TAB (review report) Per System"}
   - {row: 37, key: vibration_testing,       label: "Vibration Testing (50%)(review report)"}
   - {row: 38, key: room_pressure_med,       label: "Room Pressure Test (Medical)"}
-  - {row: 40, key: ist_control_points,      label: "Integrated System Testing (Control Points)", catchall: true}
+  - {row: 40, key: ist_control_points,      label: "Integrated System Testing (Control Points)"}   # Kenny method: DO NOT populate; interlock/integration testing is folded into equipment FPT + site time, and FA / smoke-damper integration is *listed in the proposal narrative* (not priced here). Unmapped HVAC gets flagged in the memo, not dumped here.
   # --- Plumbing (rows 42-52) ---
   - {row: 42, key: water_heater,            label: "Water Heater (DWH) -Gas or Elec"}
-  - {row: 43, key: plumbing_fixtures,       label: "Fixtures - shower, toilet, sink (on, off, water temp)"}
+  - {row: 43, key: plumbing_fixtures,       label: "Fixtures - shower, toilet, sink (on, off, water temp)", sampling: 0.15}   # plumbing: 15%
   - {row: 44, key: circ_pump,               label: "Circulation Pumps"}
   - {row: 45, key: mixing_valve,            label: "Thermostatic Mixing Valves"}
   - {row: 46, key: hydrostatic_test,        label: "Hydrostatic Testing (review report)"}
@@ -51,10 +55,10 @@ rows:
   - {row: 49, key: fuel_oil_tank,           label: "Fuel Oil Tank"}
   - {row: 50, key: remote_fill,             label: "Remote Fill"}
   - {row: 51, key: grease_interceptor,      label: "Grease Interceptor"}
-  - {row: 52, key: ist_plumbing,            label: "Integrated Systems Testing", catchall: true}
+  - {row: 52, key: ist_plumbing,            label: "Integrated Systems Testing"}   # Kenny method: not a catch-all; flag unmapped plumbing in the memo instead.
   # --- Electrical (rows 54-68) ---
   - {row: 54, key: lighting_control_panels, label: "Lighting Control Panels"}
-  - {row: 55, key: occupancy_sensors,       label: "Occupancy Sensors (ceiling & wall)"}
+  - {row: 55, key: occupancy_sensors,       label: "Occupancy Sensors (ceiling & wall)", sampling: 0.15}   # lighting controls: 15%
   - {row: 56, key: photocells,              label: "Photocells (interior & exterior)"}
   - {row: 57, key: daylight_harvesting_zones, label: "Daylight Harvesting Zones"}
   - {row: 58, key: transformers,            label: "Transformers"}

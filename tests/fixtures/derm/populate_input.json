@@ -2,16 +2,20 @@
   "metadata": {"project": "Dermatology & Plastics Relocation", "construction_value": 3000000, "sf": 10200},
   "equipment": {
     "rtu_packaged_new": {"qty": 1, "types": 1, "note": "RTU-7 new packaged"},
-    "rtu_existing": {"qty": 6, "types": 1, "sampling": 0.5, "note": "RTU-1..6 existing"},
-    "elec_duct_reheat": {"qty": 5, "types": 2}, "humidifier": {"qty": 1, "types": 1},
-    "exhaust_fan": {"qty": 3, "types": 1}, "duct_pressure_test": {"qty": 1, "types": 1},
-    "pipework_test": {"qty": 1, "types": 1}, "tab_air_systems": {"qty": 7, "types": 1},
-    "room_pressure_med": {"qty": 5, "types": 1}, "ist_control_points": {"qty": 45, "types": 0},
-    "plumbing_fixtures": {"qty": 40, "types": 4}, "circ_pump": {"qty": 1, "types": 1},
-    "mixing_valve": {"qty": 2, "types": 2}, "hydrostatic_test": {"qty": 2, "types": 1}
+    "rtu_existing": {"qty": 6, "types": 1, "sampling": 0.5, "note": "RTU-1..6 existing, rebalance/verify"},
+    "elec_duct_reheat": {"qty": 5, "types": 1, "note": "EDH-7 zone reheat"},
+    "humidifier": {"qty": 1, "types": 1},
+    "exhaust_fan": {"qty": 3, "types": 1},
+    "duct_pressure_test": {"qty": 1, "types": 1},
+    "pipework_test": {"qty": 1, "types": 1},
+    "tab_air_systems": {"qty": 1, "types": 1, "note": "Kenny method: single TAB review line"},
+    "plumbing_fixtures": {"qty": 40, "types": 1, "note": "sample 15% (map default)"},
+    "circ_pump": {"qty": 1, "types": 1},
+    "mixing_valve": {"qty": 1, "types": 1, "note": "single master TMV"},
+    "occupancy_sensors": {"qty": 35, "types": 2, "note": "lighting zones, sample 15% (map default)"}
   },
   "software_months": 8, "missing_div01": true,
-  "expense_inputs": {"F140_miles":300,"E140_flights":0,"F141_miles":300,"E141_flights":0,"H141_site_days":3,"I141_nights":2},
+  "expense_inputs": {"F140_miles":280,"E140_flights":0,"F141_miles":280,"E141_flights":0,"H141_site_days":3,"I141_nights":2},
   "alternates": [
     {"no":"G1","desc":"Deduct Performance/Payment Bonds","scope":"No","hrs":0,"fee":0,"note":"Financial."},
     {"no":"5","desc":"Install EV Chargers","scope":"Elec (opt.)","hrs":6,"fee":1200,"note":"New Panel EV/SPD/meter; only if electrical Cx elected."}

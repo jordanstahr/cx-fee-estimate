@@ -12,8 +12,9 @@ def test_equipment_rows_written(tmp_path):
     wb = _populate(tmp_path); es = wb["Equipment Summary"]
     assert es.cell(row=7, column=3).value == 6      # existing RTU qty
     assert es.cell(row=7, column=12).value == 0.5    # sampling
-    assert es.cell(row=36, column=3).value == 7      # TAB systems
-    assert es.cell(row=43, column=4).value == 4      # fixture types
+    assert es.cell(row=36, column=3).value == 1      # TAB: single review line (Kenny method)
+    assert es.cell(row=43, column=4).value == 1      # fixture types (consolidated)
+    assert es.cell(row=43, column=12).value == 0.15  # fixtures sample 15% (map default)
 
 def test_unmapped_rows_zeroed(tmp_path):
     wb = _populate(tmp_path); es = wb["Equipment Summary"]
@@ -30,9 +31,11 @@ def test_management_scales_with_project_size(tmp_path):
     o1 = tmp_path / "s.xlsx"
     pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", small, o1)
     e30_small = openpyxl.load_workbook(o1)["WBS"]["E30"].value
-    large = {"equipment": {"air_terminal_unit": {"qty": 200, "types": 2},   # ~140 FPT hrs -> large band
-                           "boiler": {"qty": 4, "types": 1},
-                           "rtu_packaged_new": {"qty": 6, "types": 1}}}
+    # ATU carries a 20% sampling default (Kenny method), so quantities are sized to still
+    # land in the large FPT band (~116 hrs) after sampling is applied.
+    large = {"equipment": {"air_terminal_unit": {"qty": 600, "types": 2},
+                           "boiler": {"qty": 6, "types": 1},
+                           "rtu_packaged_new": {"qty": 8, "types": 1}}}
     o2 = tmp_path / "l.xlsx"
     pw.populate(TEMPLATE_DIR / "SES_Cx_Estimate_master.xlsx", large, o2)
     e30_large = openpyxl.load_workbook(o2)["WBS"]["E30"].value

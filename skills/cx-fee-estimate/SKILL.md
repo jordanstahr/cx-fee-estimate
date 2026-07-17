@@ -37,7 +37,41 @@ Read documents directly from what the user uploaded or pointed to; do not reach 
 unless told. Never overwrite the input PDFs, the master templates, or any existing output file for
 this project — write new files and back up anything you'd otherwise clobber.
 
-## Pipeline
+## Takeoff methodology (canonical — the SES/"Kenny" pattern)
+
+Every estimate and proposal must follow SES's canonical takeoff logic. These rules govern all
+phases below; they exist because the naive "count everything, test everything" approach over-scopes
+the fee by ~20%.
+
+- **Consolidate like-equipment into one Equipment Summary row.** All DX / split-system / heat-pump
+  condensing units → `dx_split`; don't split VFD vs non-VFD pumps unless the schedules genuinely
+  differ. Fewer, correct rows beat many fragmented ones.
+- **Sample high-count populations and SHOW the ratio in the proposal.** Default sampling lives in
+  `equipment_map.yaml` (`sampling:` per row): VAV/terminals 0.2, split/heat-pump 0.5, plumbing
+  fixtures 0.15, occupancy-sensor/lighting zones 0.15, existing RTUs 0.5. The proposal's
+  Commissioned-Systems list states the math, e.g. "Supply VAV terminals (20%) – 21 of 101".
+- **Single review lines** for TAB and pipework/duct pressure (Qty = 1 each), NOT per-system, even on
+  large multi-system buildings. Don't add a separate hydrostatic line by default — fold it into
+  pipework.
+- **Do NOT populate the "Integrated System Testing (Control Points)" row** (`ist_control_points`,
+  row 40). Interlock/integration testing is folded into the equipment FPT + site time. Instead the
+  *proposal* lists the specific integration counts — "Fire alarm integration with HVAC – N",
+  "Fire smoke dampers integration with HVAC – N", "BMS control interface". SES reviews the fire
+  alarm / life-safety acceptance documentation but does **not** commission the fire alarm system.
+- **Omit OPR and Systems Manual** lines unless the project explicitly requires them.
+- **Get project size right.** Pull construction value and SF from the actual title block / spec cover,
+  not a guess — an inflated size distorts the %-of-construction and $/SF metrics and the management
+  scaling.
+- **Fee presentation:** the proposal headline is a **lump sum = labor + software**, rounded to a
+  clean number, with **reimbursable expenses stated separately** ("estimated at $X"), never folded
+  into the headline. The Fee Basis line itemizes what the lump sum buys (N trips, N meetings, N days
+  FPT, 1 day TAB, 1 seasonal visit). Alternates are each listed with a "$X in addition to base fee."
+- **Proposal format is detailed** (Kenny's letter is the template): Project Description → Scope of
+  Basic Services (Construction & Acceptance bullets + Occupancy) → Functional Performance Testing +
+  FPT Pre-requisites → Commissioned Systems (sampling shown) → Exclusions → Fee Basis →
+  Reimbursable Expenses → Alternates → Additional Services → Services by Owner → Terms & Conditions.
+
+The `tests/fixtures/derm` golden fixture is a worked example of this methodology.
 
 ### Phase 0 — Map
 Run the mapper against the spec (and, if provided, the drawing set) to get the spec-section index
