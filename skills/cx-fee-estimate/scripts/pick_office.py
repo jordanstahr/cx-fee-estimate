@@ -72,7 +72,10 @@ def travel_recommendation(office, project_latlon):
     else:
         mode, prompt, reason = "ambiguous", True, f"{d:.0f} mi from {office['name']}; drive vs fly depends on airport proximity"
     drive = mode == "drive"
-    rt_mi = round(d*2/50)*50 or 50
+    # round-trip DRIVING miles: great-circle underestimates road distance, so apply a
+    # ~1.2 road-circuity factor (e.g. Omaha->St. Joseph ~118 gc -> ~280 rt road miles),
+    # rounded to the nearest 10.
+    rt_mi = round(d * 2 * 1.2 / 10) * 10 or 10
     expense = {
         "F140_miles": rt_mi if drive else 0, "E140_flights": 0 if drive else 1,
         "F141_miles": rt_mi if drive else 0, "E141_flights": 0 if drive else 1,
