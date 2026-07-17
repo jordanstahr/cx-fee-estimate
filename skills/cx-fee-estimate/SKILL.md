@@ -59,6 +59,15 @@ the fee by ~20%.
   "Fire smoke dampers integration with HVAC – N", "BMS control interface". SES reviews the fire
   alarm / life-safety acceptance documentation but does **not** commission the fire alarm system.
 - **Omit OPR and Systems Manual** lines unless the project explicitly requires them.
+- **Alternates — don't dismiss them.** Two failure modes to avoid: (1) a bid alternate that adds a
+  *system* still carries Cx scope for the **MEP equipment that serves it** — e.g. "add garage
+  elevator" isn't commissioned (elevators aren't), but the **split-system heat pump serving that
+  elevator room is** HVAC and gets priced as its own `_AltN` estimate. Read the alternate for the
+  equipment it drags in, not just its headline. (2) Beyond the owner's bid alternates, offer SES's
+  standard menu of **optional value-add Cx alternates** where they fit: post-occupancy BMS
+  monitoring with facility check-ins, automated functional testing of 100% of terminal units
+  (vs. the sampled base), and additional seasonal/deferred testing. Each goes in the proposal's
+  Alternates list as "$X in addition to base fee."
 - **Get project size right.** Pull construction value and SF from the actual title block / spec cover,
   not a guess — an inflated size distorts the %-of-construction and $/SF metrics and the management
   scaling.
