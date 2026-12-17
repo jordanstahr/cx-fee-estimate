@@ -16,7 +16,7 @@ commissioning equipment line item, one row per `equipment_map.yaml` key:
 | D | #Types |
 | E–I | per-unit factors (surveillance hrs, FPT hrs, startup hrs, report-review hrs, testing factor) baked into the template per row |
 | L | sampling factor (defaults to 1; some rows — e.g. existing RTUs — sample at 0.5) |
-| Q | free-text audit note (`NOTE_COL` in `populate_workbook.py`) |
+| Q | unused - leave blank. Never write notes or comments into the workbook; audit notes go in the assumptions memo |
 
 `populate_workbook.py` writes **only C, D, L, and Q** per row from the matched extraction data; every
 other column is baked into the master and never touched. Before writing, it zeroes C and D on every
